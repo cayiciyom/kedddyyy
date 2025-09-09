@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>keddy 🎁</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+    }
+    h1, h2 {
+      font-size: 28px;
+    }
+    .btn {
+      padding: 10px 20px;
+      font-size: 18px;
+      margin: 20px;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      background-color: #ffb6c1;
+      transition: 0.3s;
+    }
+    #hayir {
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+  <div id="baslangic">
+    <h1>Selam Özgü Seninle bir test çözeceğiz!</h1>
+    <button class="btn" onclick="basla()">Devam Et</button>
+  </div>
+
+  <div id="test" style="display:none;">
+    <h2 id="soru"></h2>
+    <button class="btn" id="evet" onclick="cevapla()">Evet</button>
+    <button class="btn" id="hayir">Hayır</button>
+  </div>
+
+  <div id="sonuc" style="display:none;">
+    <h1>🎉 Tebrikler Özgü! 🎉</h1>
+    <h2>Sen çok güzelsin, tatlısın ve mükemmelsin 💖</h2>
+  </div>
+
+  <script>
+    const sorular = [
+      "Özgü dünyalar güzeli mi? 😍",
+      "Özgü tatlılar tatlısı mı? 🍭",
+      "Özgü harika bir insan mı? 🧠",
+      "Asım ucubenin teki mi? 🌸",
+      "Asım odun mu? 💖"
+    ];
+
+    let index = 0;
+    const soruEl = document.getElementById("soru");
+    const baslangic = document.getElementById("baslangic");
+    const test = document.getElementById("test");
+    const sonuc = document.getElementById("sonuc");
+    const hayir = document.getElementById("hayir");
+
+    function basla() {
+      baslangic.style.display = "none";
+      test.style.display = "block";
+      gosterSoru();
+    }
+
+    function gosterSoru() {
+      if (index < sorular.length) {
+        soruEl.innerText = sorular[index];
+      } else {
+        test.style.display = "none";
+        sonuc.style.display = "block";
+      }
+    }
+
+    function cevapla() {
+      index++;
+      gosterSoru();
+    }
+
+    // Hayır butonu mouse üstüne gelince kaçar
+    hayir.addEventListener("mouseover", () => {
+      const x = Math.floor(Math.random() * (window.innerWidth - 100));
+      const y = Math.floor(Math.random() * (window.innerHeight - 50));
+      hayir.style.left = x + "px";
+      hayir.style.top = y + "px";
+    });
+  </script>
+</body>
+</html>
